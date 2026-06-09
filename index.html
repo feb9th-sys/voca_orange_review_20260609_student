@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORANGE Vocabulary Workshop — Student Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #E8621A; --orange-light: #FFF0E8; --orange-mid: #F7A96A;
+  --dark: #1A1208; --ink: #2E1E0F; --muted: #7A6655;
+  --border: #E8D9CC; --bg: #FDFAF7; --white: #FFFFFF;
+  --green: #2D6A4F; --green-light: #EAF4EE; --green-mid: #5A9E7A;
+  --blue: #1E5FA8; --blue-light: #EBF2FB;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); }
+
+/* HEADER */
+.site-header { background: var(--dark); position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--green); }
+.header-inner { max-width: 920px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 14px; }
+.logo-badge { background: var(--orange); color: #fff; font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; padding: 5px 11px; border-radius: 4px; text-transform: uppercase; white-space: nowrap; }
+.site-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.03em; }
+.teacher-badge { margin-left: auto; background: var(--green); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.site-sub { font-size: 11px; color: var(--orange-mid); letter-spacing: 0.07em; white-space: nowrap; }
+
+/* NAV */
+.unit-nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 57px; z-index: 90; }
+.unit-nav-inner { max-width: 920px; margin: 0 auto; display: flex; gap: 4px; align-items: center; padding: 8px 0; overflow-x: auto; scrollbar-width: none; }
+.unit-nav-inner::-webkit-scrollbar { display: none; }
+.nav-label { font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-right: 8px; white-space: nowrap; }
+.unit-btn { background: none; border: 1px solid var(--border); border-radius: 20px; padding: 4px 13px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+.unit-btn:hover, .unit-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+/* MAIN */
+.main { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.unit-section { margin-bottom: 80px; }
+.unit-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; padding-bottom: 13px; border-bottom: 2px solid var(--orange); }
+.unit-heading h2 { font-family: 'Playfair Display', serif; font-size: 27px; font-weight: 900; color: var(--dark); }
+.unit-page-tag { font-size: 12px; color: var(--muted); background: var(--orange-light); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--orange-mid); }
+
+/* STYLE LABEL */
+.style-label { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; margin-top: 34px; }
+.style-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 11px; border-radius: 3px; }
+.style-tag.s1 { background: var(--orange); color: #fff; }
+.style-tag.s2 { background: var(--dark); color: var(--orange-mid); }
+.style-desc { font-size: 12px; color: var(--muted); }
+
+/* EXERCISE CARD */
+.exercise-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; overflow: hidden; }
+.card-header { background: var(--orange-light); border-bottom: 1px solid var(--border); padding: 13px 20px; display: flex; align-items: center; gap: 10px; }
+.card-set-num { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--orange); }
+.card-set-title { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* WORD BANK */
+.word-bank { padding: 14px 20px 11px; border-bottom: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.word-bank-label { font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-right: 4px; }
+.word-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1.5px solid var(--orange-mid); border-radius: 6px; padding: 4px 11px; font-size: 13px; font-weight: 500; color: var(--ink); }
+.word-num { font-size: 10px; font-weight: 700; color: var(--orange); background: var(--orange-light); width: 17px; height: 17px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* QUESTIONS */
+.questions { padding: 14px 20px; }
+.q-item { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--orange-light); align-items: flex-start; }
+.q-item:last-child { border-bottom: none; }
+.q-num { font-size: 12px; font-weight: 700; color: var(--orange); min-width: 20px; padding-top: 3px; }
+.q-sentence { font-size: 14px; line-height: 1.8; color: var(--ink); }
+.blank { display: inline-block; border-bottom: 2px solid var(--ink); min-width: 100px; height: 18px; margin: 0 3px; vertical-align: bottom; }
+
+/* STORY */
+.story-body { padding: 14px 20px; }
+.story-text { font-size: 14px; line-height: 2.1; color: var(--ink); background: var(--bg); border-radius: 8px; padding: 14px 18px; border: 1px solid var(--border); }
+
+/* ── TOGGLES ── */
+.toggles-wrap { margin: 0 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+
+.toggle-block { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+
+/* Toggle 1 — Definitions (blue) */
+.toggle-block.defs { border-color: #BACED8; }
+.toggle-btn { width: 100%; background: none; border: none; padding: 10px 16px; display: flex; align-items: center; gap: 9px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); transition: background 0.15s; text-align: left; }
+.toggle-block.defs .toggle-btn { background: var(--blue-light); color: var(--blue); }
+.toggle-block.defs .toggle-btn:hover { background: #D5E7F7; }
+.toggle-block.defs .toggle-btn.open { background: var(--blue); color: #fff; }
+.toggle-block.defs .toggle-btn.open .t-icon { background: rgba(255,255,255,0.25); color: #fff; }
+
+/* Toggle 2 — For Teachers (green) */
+.toggle-block.answers { border-color: #A3C9B2; }
+.toggle-block.answers .toggle-btn { background: var(--green-light); color: var(--green); }
+.toggle-block.answers .toggle-btn:hover { background: #D4EBDB; }
+.toggle-block.answers .toggle-btn.open { background: var(--green); color: #fff; }
+.toggle-block.answers .toggle-btn.open .t-icon { background: rgba(255,255,255,0.25); color: #fff; }
+
+.t-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; transition: transform 0.2s, background 0.2s; flex-shrink: 0; line-height: 1; }
+.toggle-btn.open .t-icon { transform: rotate(180deg); }
+.t-label { font-weight: 600; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; }
+.t-sub { font-size: 11px; opacity: 0.75; margin-left: 2px; }
+
+/* TOGGLE BODY */
+.toggle-body { display: none; border-top: 1px solid var(--border); }
+.toggle-body.open { display: block; }
+
+/* Definitions body */
+.def-body { padding: 12px 16px; background: var(--blue-light); }
+.def-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #D5E7F7; align-items: baseline; }
+.def-row:last-child { border-bottom: none; }
+.def-word { font-size: 13px; font-weight: 600; color: var(--blue); min-width: 110px; }
+.def-text { font-size: 12.5px; color: var(--ink); line-height: 1.55; }
+
+/* Answer body */
+.ans-body { padding: 12px 16px; background: var(--green-light); }
+.answer-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.ans-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--white); border: 1px solid var(--green-mid); border-radius: 5px; padding: 3px 10px; font-size: 12px; color: var(--ink); }
+.ans-chip .word-num { background: var(--green-light); color: var(--green); }
+.ans-sentences { margin-top: 4px; }
+.ans-sentence { font-size: 13px; color: var(--ink); padding: 5px 0; border-bottom: 1px solid #C5DFD0; line-height: 1.7; }
+.ans-sentence:last-child { border-bottom: none; }
+.ans-sentence b { color: var(--green); font-weight: 600; }
+.ans-q-num { color: var(--muted); font-size: 12px; margin-right: 4px; }
+</style>
+<style>
+@media print { .site-header,.unit-nav{display:none!important;} .exercise-card{page-break-inside:avoid;} .unit-section{page-break-before:always;} .unit-section:first-of-type{page-break-before:avoid;} }
+@page{margin:1.5cm 1.8cm;size:A4;}
+</style></head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-badge">🍊 Orange</div>
+    <div class="site-title">Vocabulary Workshop — Review</div>
+    <div class="site-sub">by 정선생</div>
+    <div class="teacher-badge">✦ Student Edition</div>
+  </div>
+</header>
+
+<nav class="unit-nav">
+  <div class="unit-nav-inner">
+    <span class="nav-label">Units</span>
+    <button class="unit-btn active" data-target="unit1" onclick="scrollToUnit('unit1',this)">Unit 1 · p.8–9</button>
+    <button class="unit-btn" data-target="unit2" onclick="scrollToUnit('unit2',this)">Unit 2 · p.18–19</button>
+    <button class="unit-btn" data-target="unit3" onclick="scrollToUnit('unit3',this)">Unit 3 · p.28–29</button>
+    <button class="unit-btn" data-target="unit4" onclick="scrollToUnit('unit4',this)">Unit 4 · p.38–39</button>
+    <button class="unit-btn" data-target="unit5" onclick="scrollToUnit('unit5',this)">Unit 5 · p.48–49</button>
+    <button class="unit-btn" data-target="unit6" onclick="scrollToUnit('unit6',this)">Unit 6 · p.58–59</button>
+    <button class="unit-btn" data-target="unit7" onclick="scrollToUnit('unit7',this)">Unit 7 · p.70–71</button>
+    <button class="unit-btn" data-target="unit8" onclick="scrollToUnit('unit8',this)">Unit 8 · p.80–81</button>
+    <button class="unit-btn" data-target="unit9" onclick="scrollToUnit('unit9',this)">Unit 9 · p.90–91</button>
+    <button class="unit-btn" data-target="unit10" onclick="scrollToUnit('unit10',this)">Unit 10 · p.100–101</button>
+    <button class="unit-btn" data-target="unit11" onclick="scrollToUnit('unit11',this)">Unit 11 · p.110–111</button>
+    <button class="unit-btn" data-target="unit12" onclick="scrollToUnit('unit12',this)">Unit 12 · p.120–121</button>
+    <button class="unit-btn" data-target="unit13" onclick="scrollToUnit('unit13',this)">Unit 13 · p.132–133</button>
+    <button class="unit-btn" data-target="unit14" onclick="scrollToUnit('unit14',this)">Unit 14 · p.142–143</button>
+    <button class="unit-btn" data-target="unit15" onclick="scrollToUnit('unit15',this)">Unit 15 · p.152–153</button>
+    <button class="unit-btn" data-target="unit16" onclick="scrollToUnit('unit16',this)">Unit 16 · p.162–163</button>
+    <button class="unit-btn" data-target="unit17" onclick="scrollToUnit('unit17',this)">Unit 17 · p.172–173</button>
+    <button class="unit-btn" data-target="unit18" onclick="scrollToUnit('unit18',this)">Unit 18 · p.182–183</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════ UNIT 1 ══════════════════════════════════ -->
+<section class="unit-section" id="unit1">
+  <div class="unit-heading">
+    <h2>Unit 1</h2>
+    <span class="unit-page-tag">p. 8–9</span>
+  </div>
+
+  <!-- ── STYLE A ── -->
+  <div class="style-label">
+    <span class="style-tag s1">Style A</span>
+    <span class="style-desc">Fill in the blank — definition is woven into the sentence</span>
+  </div>
+
+  <!-- SET A-1 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-1</span>
+      <span class="card-set-title">Unit 1 · Style A · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>celebrity</span>
+      <span class="word-chip"><span class="word-num">2</span>counsel</span>
+      <span class="word-chip"><span class="word-num">3</span>demonstrate</span>
+      <span class="word-chip"><span class="word-num">4</span>drowsy</span>
+      <span class="word-chip"><span class="word-num">5</span>essential</span>
+      <span class="word-chip"><span class="word-num">6</span>hardship</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">People stopped her on the street, asked for photos, and knew her name everywhere she went — she had become a <span class="blank"></span>, a very famous and well-known person.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">He did not know what to choose, so he went to his teacher for <span class="blank"></span> — advice that would help him make a better choice.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">Instead of just talking about it, the coach got up to <span class="blank"></span> the move — to show us exactly how it was done.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">After the long bus ride, the children were completely <span class="blank"></span> — so sleepy they could barely keep their eyes open.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">Food and water are <span class="blank"></span> for all living things — without them, nothing can stay alive.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">Having no home and very little food was a real <span class="blank"></span> — a painful and difficult time that was hard to get through.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-1 -->
+
+  <!-- SET A-2 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-2</span>
+      <span class="card-set-title">Unit 1 · Style A · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>haul</span>
+      <span class="word-chip"><span class="word-num">2</span>humble</span>
+      <span class="word-chip"><span class="word-num">3</span>pledge</span>
+      <span class="word-chip"><span class="word-num">4</span>sincere</span>
+      <span class="word-chip"><span class="word-num">5</span>stampede</span>
+      <span class="word-chip"><span class="word-num">6</span>suitable</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">The box was so heavy that two people had to <span class="blank"></span> it up the stairs — pulling and carrying it together.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">He won three gold medals, but he never talked about it or showed off — he stayed very <span class="blank"></span> and treated everyone the same.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">Before the game, she made a <span class="blank"></span> to her team — a serious promise that she would do her best no matter what.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">His apology was <span class="blank"></span> — you could tell he really meant it and was not just saying the words.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">When the doors opened, everyone ran in at once — it looked just like a <span class="blank"></span>, a wild rush with people going in all directions.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">Wearing flip-flops to a school presentation is not <span class="blank"></span> — it is not the right or proper thing to wear for the occasion.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-2 -->
+
+  <!-- ── STYLE B ── -->
+  <div class="style-label">
+    <span class="style-tag s2">Style B</span>
+    <span class="style-desc">Read the story — fill in the blanks with the correct word</span>
+  </div>
+
+  <!-- SET B-1 -->
+  <!-- Word order in story: hardship(6) → counsel(2) → drowsy(4) → essential(5) → demonstrate(3) → celebrity(1) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-1</span>
+      <span class="card-set-title">Unit 1 · Style B · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>celebrity</span>
+      <span class="word-chip"><span class="word-num">2</span>counsel</span>
+      <span class="word-chip"><span class="word-num">3</span>demonstrate</span>
+      <span class="word-chip"><span class="word-num">4</span>drowsy</span>
+      <span class="word-chip"><span class="word-num">5</span>essential</span>
+      <span class="word-chip"><span class="word-num">6</span>hardship</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;Lena grew up with very little money. It was a real <span class="blank"></span> for her family — a painful and difficult time. But her grandma was always there for her. Every week, her grandma offered her <span class="blank"></span> — she listened and gave good advice about life and singing. Some mornings, after practicing late at night, Lena came to school feeling completely <span class="blank"></span> — so tired she could barely open her eyes. But she kept going, because she knew that daily practice was <span class="blank"></span> — she could not reach her dream without it. At school shows, she would <span class="blank"></span> how well she could sing, and everyone would stop and listen. By the time she was grown, the whole town knew her name. Lena had become a true <span class="blank"></span>.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-1 -->
+
+  <!-- SET B-2 -->
+  <!-- Word order in story: suitable(6) → stampede(5) → humble(2) → sincere(4) → pledge(3) → haul(1) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-2</span>
+      <span class="card-set-title">Unit 1 · Style B · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>haul</span>
+      <span class="word-chip"><span class="word-num">2</span>humble</span>
+      <span class="word-chip"><span class="word-num">3</span>pledge</span>
+      <span class="word-chip"><span class="word-num">4</span>sincere</span>
+      <span class="word-chip"><span class="word-num">5</span>stampede</span>
+      <span class="word-chip"><span class="word-num">6</span>suitable</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;It was a <span class="blank"></span> day for the school fun run — bright, cool, and just right for being outside. When the starting whistle blew, all the kids took off at the same time. It was a total <span class="blank"></span> — a wild rush of kids running in every direction. Leading the group was Mr. Kim. He was in charge of everything, but he was always very <span class="blank"></span> — he never talked about himself or tried to look important. When a parent asked why he gave so much of his time, his answer was <span class="blank"></span> — you could tell he really meant every word. Before the run, he had made a <span class="blank"></span> to help clean up after the event, no matter how tired he was. And he kept it. At the end of the day, he was still there, helping to <span class="blank"></span> the heavy tables back inside.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-2 -->
+
+</section><!-- /UNIT 1 -->
+
+<!-- 추가 Unit은 여기 아래에 -->
+
+<!-- ══════════════════════════════════ UNIT 3 ══════════════════════════════════ -->
+<section class="unit-section" id="unit3">
+  <div class="unit-heading">
+    <h2>Unit 3</h2>
+    <span class="unit-page-tag">p. 28–29</span>
+  </div>
+
+  <!-- ── STYLE A ── -->
+  <div class="style-label">
+    <span class="style-tag s1">Style A</span>
+    <span class="style-desc">Fill in the blank — definition is woven into the sentence</span>
+  </div>
+
+  <!-- SET A-1 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-1</span>
+      <span class="card-set-title">Unit 3 · Style A · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>attractive</span>
+      <span class="word-chip"><span class="word-num">2</span>burden</span>
+      <span class="word-chip"><span class="word-num">3</span>consent</span>
+      <span class="word-chip"><span class="word-num">4</span>dependable</span>
+      <span class="word-chip"><span class="word-num">5</span>indicate</span>
+      <span class="word-chip"><span class="word-num">6</span>previous</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">The garden was full of bright flowers and green trees. Everyone who walked by stopped to look — it was very <span class="blank"></span>, pleasing to the eye and nice to see.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">Carrying all those heavy bags up the hill by herself was a real <span class="blank"></span> — a heavy load that was very hard to bear.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">The students could not go on the trip without their parents' <span class="blank"></span> — they needed permission and approval before they could leave.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">Our school bus driver is very <span class="blank"></span> — she is always on time and you can always count on her.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">Dark clouds in the sky <span class="blank"></span> that rain is coming — they are a sign that the weather is about to change.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">Please read the <span class="blank"></span> chapter before class — the one that came before this one, so you know what already happened.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-1 -->
+
+  <!-- SET A-2 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-2</span>
+      <span class="card-set-title">Unit 3 · Style A · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>qualify</span>
+      <span class="word-chip"><span class="word-num">2</span>response</span>
+      <span class="word-chip"><span class="word-num">3</span>shabby</span>
+      <span class="word-chip"><span class="word-num">4</span>thaw</span>
+      <span class="word-chip"><span class="word-num">5</span>urgent</span>
+      <span class="word-chip"><span class="word-num">6</span>vanity</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">You need to practice for six months to <span class="blank"></span> for the team — to become fit and ready enough to be chosen.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">She sent the letter two weeks ago, but still got no <span class="blank"></span> — no reply or answer at all.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">His jacket was old and <span class="blank"></span> — worn out and faded from years of use, with holes in the sleeves.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">Leave the frozen food out for an hour to <span class="blank"></span> — to slowly warm up and melt so it is ready to cook.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">The message said it was <span class="blank"></span> — it needed to be read and acted on right away, with no time to wait.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">He spent an hour looking in the mirror and fixing his hair. His friends laughed at his <span class="blank"></span> — his habit of caring too much about how he looked.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-2 -->
+
+  <!-- ── STYLE B ── -->
+  <div class="style-label">
+    <span class="style-tag s2">Style B</span>
+    <span class="style-desc">Read the story — fill in the blanks with the correct word</span>
+  </div>
+
+  <!-- SET B-1 -->
+  <!-- Word order: consent(3) → previous(6) → dependable(4) → burden(2) → indicate(5) → attractive(1) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-1</span>
+      <span class="card-set-title">Unit 3 · Style B · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>attractive</span>
+      <span class="word-chip"><span class="word-num">2</span>burden</span>
+      <span class="word-chip"><span class="word-num">3</span>consent</span>
+      <span class="word-chip"><span class="word-num">4</span>dependable</span>
+      <span class="word-chip"><span class="word-num">5</span>indicate</span>
+      <span class="word-chip"><span class="word-num">6</span>previous</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;Before the class could plant a garden at school, they needed the principal's <span class="blank"></span>. She asked to see what the <span class="blank"></span> class had done with a similar plan — the group that had tried it the year before. Their notes showed that the project had worked well when everyone helped. The principal agreed. She said that having one <span class="blank"></span> person in charge would make things easier — someone the whole class could count on. Doing all the watering and weeding alone, though, would be a big <span class="blank"></span>, so the jobs were shared. A few weeks later, a sign near the door would <span class="blank"></span> which days were for watering and which were for weeding. By the end of the month, the garden was bright and full of color — truly <span class="blank"></span> to anyone who walked by.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-1 -->
+
+  <!-- SET B-2 -->
+  <!-- Word order: vanity(6) → shabby(3) → urgent(5) → thaw(4) → response(2) → qualify(1) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-2</span>
+      <span class="card-set-title">Unit 3 · Style B · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>qualify</span>
+      <span class="word-chip"><span class="word-num">2</span>response</span>
+      <span class="word-chip"><span class="word-num">3</span>shabby</span>
+      <span class="word-chip"><span class="word-num">4</span>thaw</span>
+      <span class="word-chip"><span class="word-num">5</span>urgent</span>
+      <span class="word-chip"><span class="word-num">6</span>vanity</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;Max spent twenty minutes fixing his hair before school each morning. His little sister always teased him about his <span class="blank"></span> — always caring too much about how he looked. One day, he rushed out in his oldest, most <span class="blank"></span> coat — worn and faded — because the new one was in the wash. At school, the teacher handed out an <span class="blank"></span> note: the class play was moved to that very afternoon, and everyone needed a costume right away. Max tried to call his mom, but got no <span class="blank"></span> — the phone just rang and rang. He started to worry. Then the cold feeling inside him began to <span class="blank"></span> a little when his friend offered him a spare shirt from his bag. By lunchtime, Max felt ready. He even smiled — he was going to <span class="blank"></span> for the lead role after all.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-2 -->
+
+</section><!-- /UNIT 3 -->
+
+<!-- ══════════════════════════════════ UNIT 2 ══════════════════════════════════ -->
+<section class="unit-section" id="unit2">
+  <div class="unit-heading">
+    <h2>Unit 2</h2>
+    <span class="unit-page-tag">p. 18–19</span>
+  </div>
+
+  <!-- ── STYLE A ── -->
+  <div class="style-label">
+    <span class="style-tag s1">Style A</span>
+    <span class="style-desc">Fill in the blank — definition is woven into the sentence</span>
+  </div>
+
+  <!-- SET A-1 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-1</span>
+      <span class="card-set-title">Unit 2 · Style A · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>annual</span>
+      <span class="word-chip"><span class="word-num">2</span>basic</span>
+      <span class="word-chip"><span class="word-num">3</span>competition</span>
+      <span class="word-chip"><span class="word-num">4</span>contract</span>
+      <span class="word-chip"><span class="word-num">5</span>dismiss</span>
+      <span class="word-chip"><span class="word-num">6</span>neglect</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">Our school holds an <span class="blank"></span> talent show — it happens once every year and all the students look forward to it.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">Before you learn anything new, you need to know the <span class="blank"></span> things first — the simple and important parts that everything else is built on.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">All the schools in our area joined the art <span class="blank"></span> — a big contest to see who could make the best painting.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">The two teams signed a <span class="blank"></span> — a written agreement with clear rules that both sides agreed to follow.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">When class ended, the teacher told us we could go. She would <span class="blank"></span> us at three o'clock — let us leave and go home.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">If you <span class="blank"></span> your pet and stop feeding it or caring for it, it will become sick and sad.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-1 -->
+
+  <!-- SET A-2 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-2</span>
+      <span class="card-set-title">Unit 2 · Style A · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>obtain</span>
+      <span class="word-chip"><span class="word-num">2</span>portion</span>
+      <span class="word-chip"><span class="word-num">3</span>recall</span>
+      <span class="word-chip"><span class="word-num">4</span>sponsor</span>
+      <span class="word-chip"><span class="word-num">5</span>stern</span>
+      <span class="word-chip"><span class="word-num">6</span>vacant</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">She worked hard to <span class="blank"></span> a spot on the team — to get it through her own effort and practice.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">He gave me a small <span class="blank"></span> of his lunch — just one part of it, not the whole thing.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">I can still <span class="blank"></span> my first day of school — I can think back and remember it very clearly.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">A local store agreed to <span class="blank"></span> our class trip — to help pay for it so we could all go.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">The principal's face was <span class="blank"></span> — serious and firm, without a smile, and her voice was low and calm.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">The seat next to me was <span class="blank"></span> — no one was sitting there, and it had been empty all day.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-2 -->
+
+  <!-- ── STYLE B ── -->
+  <div class="style-label">
+    <span class="style-tag s2">Style B</span>
+    <span class="style-desc">Read the story — fill in the blanks with the correct word</span>
+  </div>
+
+  <!-- SET B-1 -->
+  <!-- Word order in story: neglect(6) → annual(1) → competition(3) → basic(2) → dismiss(5) → contract(4) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-1</span>
+      <span class="card-set-title">Unit 2 · Style B · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>annual</span>
+      <span class="word-chip"><span class="word-num">2</span>basic</span>
+      <span class="word-chip"><span class="word-num">3</span>competition</span>
+      <span class="word-chip"><span class="word-num">4</span>contract</span>
+      <span class="word-chip"><span class="word-num">5</span>dismiss</span>
+      <span class="word-chip"><span class="word-num">6</span>neglect</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;Coach Sam had one rule: never <span class="blank"></span> the simple things. Every year, right before the <span class="blank"></span> school sports day, he made the whole team start over with <span class="blank"></span> moves — passing, stopping, and staying in line. Some kids found this boring. They just wanted to get into the <span class="blank"></span> and show what they could do. But Coach Sam would <span class="blank"></span> their complaints with a calm look and keep going. On the first day of practice, he gave each player a <span class="blank"></span> — a paper they all signed that said: "Work hard every day. No shortcuts."
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-1 -->
+
+  <!-- SET B-2 -->
+  <!-- Word order in story: vacant(6) → sponsor(4) → obtain(1) → stern(5) → portion(2) → recall(3) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-2</span>
+      <span class="card-set-title">Unit 2 · Style B · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>obtain</span>
+      <span class="word-chip"><span class="word-num">2</span>portion</span>
+      <span class="word-chip"><span class="word-num">3</span>recall</span>
+      <span class="word-chip"><span class="word-num">4</span>sponsor</span>
+      <span class="word-chip"><span class="word-num">5</span>stern</span>
+      <span class="word-chip"><span class="word-num">6</span>vacant</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;There was an old room at the end of the school hall. It had been <span class="blank"></span> for a long time — empty, dark, and used by no one. One day, a group of students decided to change that. A shop near the school agreed to <span class="blank"></span> their plan and give them money to fix the room up. But first, they had to <span class="blank"></span> permission from the head teacher — they needed to get a yes before they could start. The head teacher looked very <span class="blank"></span> at first. Her face was serious and she did not smile. But after she heard the plan, she said yes. The students agreed to fix only one <span class="blank"></span> of the room at a time — just one small part, step by step. Years later, they will all <span class="blank"></span> that day — and remember it as the day they turned something old and empty into something new.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-2 -->
+
+</section><!-- /UNIT 2 -->
+
+<!-- ══════════════════════════════════ UNIT 4 ══════════════════════════════════ -->
+<section class="unit-section" id="unit4">
+  <div class="unit-heading">
+    <h2>Unit 4</h2>
+    <span class="unit-page-tag">p. 38–39</span>
+  </div>
+
+  <!-- ── STYLE A ── -->
+  <div class="style-label">
+    <span class="style-tag s1">Style A</span>
+    <span class="style-desc">Fill in the blank — definition is woven into the sentence</span>
+  </div>
+
+  <!-- SET A-1 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-1</span>
+      <span class="card-set-title">Unit 4 · Style A · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>ambush</span>
+      <span class="word-chip"><span class="word-num">2</span>calculate</span>
+      <span class="word-chip"><span class="word-num">3</span>contribute</span>
+      <span class="word-chip"><span class="word-num">4</span>dread</span>
+      <span class="word-chip"><span class="word-num">5</span>employ</span>
+      <span class="word-chip"><span class="word-num">6</span>extend</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">The older kids hid behind the wall and waited. When the younger ones walked by, they jumped out — it was a perfect <span class="blank"></span>, a surprise attack from a hidden place.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">Before we go shopping, let's <span class="blank"></span> how much money we have — add it all up and figure out the total.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">Everyone in class agreed to <span class="blank"></span> something to the school bake sale — to give or bring something to help the cause.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">Many students <span class="blank"></span> giving a speech in front of the class — they feel deep fear and worry just thinking about it.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">The café decided to <span class="blank"></span> two more workers for the busy summer — to hire them and put them to work.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">The teacher agreed to <span class="blank"></span> the deadline by one more week — to stretch it out and make it last a little longer.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-1 -->
+
+  <!-- SET A-2 -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set A-2</span>
+      <span class="card-set-title">Unit 4 · Style A · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>frantic</span>
+      <span class="word-chip"><span class="word-num">2</span>initial</span>
+      <span class="word-chip"><span class="word-num">3</span>routine</span>
+      <span class="word-chip"><span class="word-num">4</span>stun</span>
+      <span class="word-chip"><span class="word-num">5</span>sturdy</span>
+      <span class="word-chip"><span class="word-num">6</span>yield</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span>
+        <div class="q-sentence">When she could not find her phone, she became <span class="blank"></span> — very upset and moving fast, looking everywhere in a wild panic.</div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span>
+        <div class="q-sentence">The <span class="blank"></span> plan was to leave at nine, but we changed it — that was only the first idea, before anything was decided.</div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span>
+        <div class="q-sentence">Every morning, she follows the same <span class="blank"></span> — she wakes up, brushes her teeth, eats, and then walks to school, in the same order every day.</div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span>
+        <div class="q-sentence">The news about the school closing did <span class="blank"></span> everyone — it was such a shock that no one could speak for a moment.</div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span>
+        <div class="q-sentence">We need a <span class="blank"></span> table for the science fair — one that is firmly built and strong enough to hold all the heavy books and models.</div>
+      </div>
+      <div class="q-item"><span class="q-num">6.</span>
+        <div class="q-sentence">After a long argument, he chose to <span class="blank"></span> — to give in and agree with the other side rather than keep fighting.</div>
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET A-2 -->
+
+  <!-- ── STYLE B ── -->
+  <div class="style-label">
+    <span class="style-tag s2">Style B</span>
+    <span class="style-desc">Read the story — fill in the blanks with the correct word</span>
+  </div>
+
+  <!-- SET B-1 -->
+  <!-- Word order: extend(6) → dread(4) → contribute(3) → calculate(2) → ambush(1) → employ(5) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-1</span>
+      <span class="card-set-title">Unit 4 · Style B · Words 1–6</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>ambush</span>
+      <span class="word-chip"><span class="word-num">2</span>calculate</span>
+      <span class="word-chip"><span class="word-num">3</span>contribute</span>
+      <span class="word-chip"><span class="word-num">4</span>dread</span>
+      <span class="word-chip"><span class="word-num">5</span>employ</span>
+      <span class="word-chip"><span class="word-num">6</span>extend</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;The school garden project was supposed to last one week, but the class voted to <span class="blank"></span> it by two more weeks — there was just too much left to do. Some students had begun to <span class="blank"></span> the extra work at first, afraid it would take up all their free time. But the teacher asked each person to <span class="blank"></span> just one small thing — a seed, a tool, or even just an hour of help. She also helped them <span class="blank"></span> how much water and soil they would need each day. One afternoon, a group of younger students tried to <span class="blank"></span> the garden team with water guns — jumping out from behind the shed and soaking everyone! But the older students laughed and decided to <span class="blank"></span> the little ones as helpers for the rest of the project.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-1 -->
+
+  <!-- SET B-2 -->
+  <!-- Word order: routine(3) → initial(2) → sturdy(5) → frantic(1) → yield(6) → stun(4) -->
+  <div class="exercise-card">
+    <div class="card-header">
+      <span class="card-set-num">Set B-2</span>
+      <span class="card-set-title">Unit 4 · Style B · Words 7–12</span>
+    </div>
+    <div class="word-bank">
+      <span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>frantic</span>
+      <span class="word-chip"><span class="word-num">2</span>initial</span>
+      <span class="word-chip"><span class="word-num">3</span>routine</span>
+      <span class="word-chip"><span class="word-num">4</span>stun</span>
+      <span class="word-chip"><span class="word-num">5</span>sturdy</span>
+      <span class="word-chip"><span class="word-num">6</span>yield</span>
+    </div>
+    <div class="story-body">
+      <div class="story-text">
+        &nbsp;&nbsp;&nbsp;Every Saturday morning, the drama club followed the same <span class="blank"></span> — warm up, run lines, then do a full practice on stage. The <span class="blank"></span> plan for the school show was simple: ten actors, two scenes, and one short song. But the drama teacher wanted more. She brought in a set of <span class="blank"></span> wooden boxes — solid and well built — to use as steps and platforms on stage. Then the music started, and the cast went a little <span class="blank"></span>, running through the new blocking three times in a row without stopping. After much debate, the lead actor finally agreed to <span class="blank"></span> his spot in the opening scene to a younger student who had worked very hard. The result on show day would <span class="blank"></span> the whole audience — no one expected it to be that good.
+      </div>
+    </div>
+    </div>
+  </div><!-- /SET B-2 -->
+
+</section><!-- /UNIT 4 -->
+
+
+<!-- ══════════ UNIT 5 ══════════ -->
+<section class="unit-section" id="unit5">
+  <div class="unit-heading"><h2>Unit 5</h2><span class="unit-page-tag">p. 48–49</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 5 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>antique</span>
+      <span class="word-chip"><span class="word-num">2</span>baggage</span>
+      <span class="word-chip"><span class="word-num">3</span>digest</span>
+      <span class="word-chip"><span class="word-num">4</span>establish</span>
+      <span class="word-chip"><span class="word-num">5</span>eternal</span>
+      <span class="word-chip"><span class="word-num">6</span>haste</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">My grandmother has an old clock on her shelf that was made over a hundred years ago — a true <span class="blank"></span>, something very old and from the past.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The airport was full of people carrying <span class="blank"></span> — all the bags, suitcases, and boxes that travelers bring with them on a trip.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">After reading the long chapter, she needed a few minutes to <span class="blank"></span> it — to take it all in and really understand what it meant.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The students worked hard to <span class="blank"></span> a new school club — to set it up, get it started, and make it official.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The stars in the sky seem <span class="blank"></span> — they have been there since before anyone was born and seem to go on forever.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">She packed her bag in such <span class="blank"></span> — moving so fast and with so little care — that she forgot her lunch at home.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 5 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>humid</span>
+      <span class="word-chip"><span class="word-num">2</span>lash</span>
+      <span class="word-chip"><span class="word-num">3</span>oppose</span>
+      <span class="word-chip"><span class="word-num">4</span>pioneer</span>
+      <span class="word-chip"><span class="word-num">5</span>sensible</span>
+      <span class="word-chip"><span class="word-num">6</span>worthy</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">It was so <span class="blank"></span> outside that our clothes felt wet — the air was heavy and damp, full of moisture.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The storm made the rain <span class="blank"></span> against the windows — striking them hard and over and over again.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">Many students <span class="blank"></span> the new rule about no phones at lunch — they were against it and did not want it to happen.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The first person to climb that mountain was a true <span class="blank"></span> — someone who went first and opened the way for others to follow.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">It is <span class="blank"></span> to bring an umbrella when the sky looks dark — it shows good thinking and careful judgment.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Helping others is always a <span class="blank"></span> goal — it has real value and is worth doing.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+
+  <!-- B-1: haste(6)→baggage(2)→establish(4)→digest(3)→eternal(5)→antique(1) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 5 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>antique</span><span class="word-chip"><span class="word-num">2</span>baggage</span><span class="word-chip"><span class="word-num">3</span>digest</span><span class="word-chip"><span class="word-num">4</span>establish</span><span class="word-chip"><span class="word-num">5</span>eternal</span><span class="word-chip"><span class="word-num">6</span>haste</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The family left in such <span class="blank"></span> that they almost forgot their bags. At the airport, they struggled with all their <span class="blank"></span> — too many suitcases and not enough hands. They were on their way to visit their great-aunt, who had worked hard to <span class="blank"></span> a small museum in her town. It took time to <span class="blank"></span> all the stories she told about each item — there was so much to take in. She believed that the past was <span class="blank"></span> — always alive, never really gone. Her prize piece was a small wooden chair — a beautiful <span class="blank"></span> that was over two hundred years old.
+    </div></div>
+    </div>
+  </div>
+
+  <!-- B-2: oppose(3)→sensible(5)→humid(1)→worthy(6)→lash(2)→pioneer(4) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 5 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>humid</span><span class="word-chip"><span class="word-num">2</span>lash</span><span class="word-chip"><span class="word-num">3</span>oppose</span><span class="word-chip"><span class="word-num">4</span>pioneer</span><span class="word-chip"><span class="word-num">5</span>sensible</span><span class="word-chip"><span class="word-num">6</span>worthy</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;At first, half the class chose to <span class="blank"></span> the outdoor science trip — they did not want to go. But their teacher made a <span class="blank"></span> point: the best way to learn about nature is to go outside and see it. The day of the trip was hot and <span class="blank"></span>, and everyone felt sticky and slow. Still, the teacher said it was a <span class="blank"></span> experience — one that was truly worth having. Then the wind picked up and rain began to <span class="blank"></span> at their jackets. They ran for cover under a big tree. Later, their teacher told them that the scientist who first studied that forest was a real <span class="blank"></span> — the first person to ever map that area and share it with the world.
+    </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UNIT 6 ══════════ -->
+<section class="unit-section" id="unit6">
+  <div class="unit-heading"><h2>Unit 6</h2><span class="unit-page-tag">p. 58–59</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 6 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>blossom</span><span class="word-chip"><span class="word-num">2</span>collide</span><span class="word-chip"><span class="word-num">3</span>constant</span><span class="word-chip"><span class="word-num">4</span>content</span><span class="word-chip"><span class="word-num">5</span>distract</span><span class="word-chip"><span class="word-num">6</span>drought</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">In spring, the cherry trees begin to <span class="blank"></span> — they open up and produce flowers, and the park becomes pink and beautiful.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The two shopping carts <span class="blank"></span> in the aisle — they crashed into each other with a loud bang.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The baby next door makes a <span class="blank"></span> noise — it goes on and on without stopping, day and night.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">She looked <span class="blank"></span> sitting in her chair by the window — calm and happy, not wanting anything else.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Please do not <span class="blank"></span> your classmates during the test — turning attention away from their work is not fair to them.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The long <span class="blank"></span> killed most of the crops — there had been no rain for months, and the ground was completely dry.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 6 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>foul</span><span class="word-chip"><span class="word-num">2</span>noble</span><span class="word-chip"><span class="word-num">3</span>policy</span><span class="word-chip"><span class="word-num">4</span>quiver</span><span class="word-chip"><span class="word-num">5</span>slight</span><span class="word-chip"><span class="word-num">6</span>tidy</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">Something in the trash can smelled <span class="blank"></span> — very bad and unpleasant, like it had been left there too long.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">It was a <span class="blank"></span> thing to do — giving up your seat for someone who needed it more showed real good character.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The school has a clear <span class="blank"></span> about phones — a set of rules that says when and where they can be used.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Her hands began to <span class="blank"></span> right before she walked on stage — shaking a little from being nervous.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">There was only a <span class="blank"></span> difference between the two answers — just a very small and minor change in wording.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Please keep your desk <span class="blank"></span> — neat, clean, and in good order so you can find things easily.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+
+  <!-- B-1: drought(6)→constant(3)→distract(5)→content(4)→collide(2)→blossom(1) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 6 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>blossom</span><span class="word-chip"><span class="word-num">2</span>collide</span><span class="word-chip"><span class="word-num">3</span>constant</span><span class="word-chip"><span class="word-num">4</span>content</span><span class="word-chip"><span class="word-num">5</span>distract</span><span class="word-chip"><span class="word-num">6</span>drought</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;That summer had been a long <span class="blank"></span> — weeks went by with no rain, and the school garden was turning brown. The gardening club met every day, and the <span class="blank"></span> heat made the work very hard. Some members let worries about the plants <span class="blank"></span> them from finishing their tasks. But most of them felt <span class="blank"></span> just being outside and doing something that mattered. One afternoon, two wheelbarrows <span class="blank"></span> near the gate — crashing together and spilling soil everywhere. Everyone laughed and kept going. By the end of summer, thanks to the club's care, the garden began to <span class="blank"></span> again, full of color and life.
+    </div></div>
+    </div>
+  </div>
+
+  <!-- B-2: tidy(6)→policy(3)→slight(5)→noble(2)→quiver(4)→foul(1) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 6 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>foul</span><span class="word-chip"><span class="word-num">2</span>noble</span><span class="word-chip"><span class="word-num">3</span>policy</span><span class="word-chip"><span class="word-num">4</span>quiver</span><span class="word-chip"><span class="word-num">5</span>slight</span><span class="word-chip"><span class="word-num">6</span>tidy</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;Before the class play, everyone worked hard to <span class="blank"></span> the stage — putting everything in its right place and making sure nothing was out of order. The drama teacher had a clear <span class="blank"></span>: no one could go on stage without knowing all their lines. There was only a <span class="blank"></span> problem with the set — one small piece of the backdrop had come loose — but it was fixed in minutes. Giving up the lead role for a younger student was a <span class="blank"></span> thing to do, and everyone respected it. Right before the curtain went up, one actor began to <span class="blank"></span> — shaking a little from nerves. And just as the show was about to start, someone noticed a <span class="blank"></span> smell coming from the costume box. It turned out to be an old shoe. Everyone laughed, and the show went on.
+    </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UNIT 7 ══════════ -->
+<section class="unit-section" id="unit7">
+  <div class="unit-heading"><h2>Unit 7</h2><span class="unit-page-tag">p. 70–71</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 7 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>accurate</span><span class="word-chip"><span class="word-num">2</span>alert</span><span class="word-chip"><span class="word-num">3</span>ancestor</span><span class="word-chip"><span class="word-num">4</span>disaster</span><span class="word-chip"><span class="word-num">5</span>elementary</span><span class="word-chip"><span class="word-num">6</span>envy</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">Make sure your answers are <span class="blank"></span> — completely correct and without any mistakes.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The dog was <span class="blank"></span> the moment it heard a strange sound — wide awake, watching carefully, and ready to act.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">She found out that an <span class="blank"></span> of hers had lived in this town long ago — a family member from many generations back.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The heavy rain turned the school camp into a <span class="blank"></span> — a terrible event that caused a lot of damage and ruined all the plans.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Start with the <span class="blank"></span> steps first — the simple, basic ones at the beginning level before moving on to harder things.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">He felt a flash of <span class="blank"></span> when his friend got the award he wanted — a feeling of wanting something someone else has.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 7 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>epidemic</span><span class="word-chip"><span class="word-num">2</span>feeble</span><span class="word-chip"><span class="word-num">3</span>penetrate</span><span class="word-chip"><span class="word-num">4</span>romp</span><span class="word-chip"><span class="word-num">5</span>staple</span><span class="word-chip"><span class="word-num">6</span>survive</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The flu spread so fast across the school that the principal called it an <span class="blank"></span> — a sickness that was spreading to a large number of people at the same time.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">After being sick for a week, his voice was still <span class="blank"></span> — weak and low, with very little strength behind it.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The cold air began to <span class="blank"></span> the tent — it forced its way in through every small gap, making it hard to stay warm.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The little kids had a great <span class="blank"></span> in the leaves — running and jumping and laughing in a noisy, carefree way.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Rice is a <span class="blank"></span> food in many countries — something that is used all the time and needed on a regular basis.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Plants need sunlight and water to <span class="blank"></span> — to stay alive and keep going over time.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+
+  <!-- B-1: envy(6)→ancestor(3)→disaster(4)→elementary(5)→alert(2)→accurate(1) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 7 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>accurate</span><span class="word-chip"><span class="word-num">2</span>alert</span><span class="word-chip"><span class="word-num">3</span>ancestor</span><span class="word-chip"><span class="word-num">4</span>disaster</span><span class="word-chip"><span class="word-num">5</span>elementary</span><span class="word-chip"><span class="word-num">6</span>envy</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;Tom felt a little <span class="blank"></span> when he heard that his friend had found old family photos in her attic. She had learned that an <span class="blank"></span> of hers had once been a well-known baker in town. The class history project was going well until Tom's first draft turned into a small <span class="blank"></span> — he had mixed up all his dates and had to start again. His teacher reminded him to begin with the <span class="blank"></span> facts first — the simple, basic ones — before moving on to bigger ideas. She told him to stay <span class="blank"></span> while he worked, checking each detail carefully as he went. By the end of the week, his facts were finally <span class="blank"></span> — every date and name was correct.
+    </div></div>
+    </div>
+  </div>
+
+  <!-- B-2: survive(6)→staple(5)→feeble(2)→romp(4)→epidemic(1)→penetrate(3) -->
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 7 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>epidemic</span><span class="word-chip"><span class="word-num">2</span>feeble</span><span class="word-chip"><span class="word-num">3</span>penetrate</span><span class="word-chip"><span class="word-num">4</span>romp</span><span class="word-chip"><span class="word-num">5</span>staple</span><span class="word-chip"><span class="word-num">6</span>survive</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The little plant in the science room had to <span class="blank"></span> three weeks without proper sunlight. Water and soil were its <span class="blank"></span> needs — the basic things it could not go without. At first, its leaves looked <span class="blank"></span> — thin and weak, with barely any color. But the class gave it daily care, and soon the younger students would <span class="blank"></span> over to check on it every morning, running and calling out to each other with excitement. Around that same time, a cold had turned into a small <span class="blank"></span> in the school, and many students were out sick. Still, the plant kept growing. Once the window was fixed, real sunlight could finally <span class="blank"></span> the room — and the plant stood up straight and strong at last.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 8 ══════════ -->
+<section class="unit-section" id="unit8">
+  <div class="unit-heading"><h2>Unit 8</h2><span class="unit-page-tag">p. 80–81</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 8 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>awkward</span><span class="word-chip"><span class="word-num">2</span>clatter</span><span class="word-chip"><span class="word-num">3</span>gallant</span><span class="word-chip"><span class="word-num">4</span>lukewarm</span><span class="word-chip"><span class="word-num">5</span>plentiful</span><span class="word-chip"><span class="word-num">6</span>ration</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">He dropped his tray in front of the whole class. It was a very <span class="blank"></span> moment — embarrassing and hard to handle.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The dishes fell off the shelf and made a loud <span class="blank"></span> — a hard, rattling crash that woke everyone up.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The boy held the door open and helped carry the bags. Everyone said it was a very <span class="blank"></span> thing to do — brave and polite.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The audience gave only <span class="blank"></span> applause — not cold, but not excited either, just somewhere in between.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">After the rain, fruit was <span class="blank"></span> at the market — more than enough of it, easy to find and buy.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">During the camping trip, the teacher had to <span class="blank"></span> the snacks — giving each person only a small, fair share so there was enough for everyone.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 8 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>reserve</span><span class="word-chip"><span class="word-num">2</span>scholar</span><span class="word-chip"><span class="word-num">3</span>smolder</span><span class="word-chip"><span class="word-num">4</span>trudge</span><span class="word-chip"><span class="word-num">5</span>volunteer</span><span class="word-chip"><span class="word-num">6</span>weary</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">We need to <span class="blank"></span> two seats at the front — to set them aside and save them for the guests who are coming later.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">She was a true <span class="blank"></span> — a learned person who had studied her subject for many years and knew it very well.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The fire had gone out, but the logs still <span class="blank"></span> — burning slowly with smoke but no flame, still warm inside.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">After the long hike, the children had to <span class="blank"></span> back to camp — walking slowly and with great effort, their legs very tired.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Three students agreed to <span class="blank"></span> to clean up after the event — to give their time freely without being paid.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">By the end of the long school day, the teacher looked <span class="blank"></span> — tired out, with no energy left.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 8 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>awkward</span><span class="word-chip"><span class="word-num">2</span>clatter</span><span class="word-chip"><span class="word-num">3</span>gallant</span><span class="word-chip"><span class="word-num">4</span>lukewarm</span><span class="word-chip"><span class="word-num">5</span>plentiful</span><span class="word-chip"><span class="word-num">6</span>ration</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The school kitchen was a noisy place. Pots and pans would <span class="blank"></span> every morning, filling the hall with a loud, rattling sound. The food helpers had to <span class="blank"></span> the portions carefully — each student got one serving, no more. On most days, vegetables were <span class="blank"></span> — always more than enough to go around. But the day the new student spilled his tray was truly <span class="blank"></span> — his face turned red and he did not know where to look. A classmate quietly helped him clean up. It was a <span class="blank"></span> thing to do — kind and brave without making a big deal of it. Even the cook, who had seemed <span class="blank"></span> about helping at first, came over with a mop and a small smile.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 8 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>reserve</span><span class="word-chip"><span class="word-num">2</span>scholar</span><span class="word-chip"><span class="word-num">3</span>smolder</span><span class="word-chip"><span class="word-num">4</span>trudge</span><span class="word-chip"><span class="word-num">5</span>volunteer</span><span class="word-chip"><span class="word-num">6</span>weary</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The old cabin teacher was a well-known <span class="blank"></span> who had spent years studying forest plants. He always asked students to <span class="blank"></span> one hour on Saturday for outdoor study — to set that time aside and protect it. One cold morning, the group had to <span class="blank"></span> two miles up a muddy path. By the time they arrived, everyone felt <span class="blank"></span> — tired and ready to sit down. A small fire still <span class="blank"></span> in the pit from the night before. The teacher asked if anyone wanted to <span class="blank"></span> to collect leaf samples. Three hands went up right away.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 9 ══════════ -->
+<section class="unit-section" id="unit9">
+  <div class="unit-heading"><h2>Unit 9</h2><span class="unit-page-tag">p. 90–91</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 9 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>convict</span><span class="word-chip"><span class="word-num">2</span>discipline</span><span class="word-chip"><span class="word-num">3</span>dungeon</span><span class="word-chip"><span class="word-num">4</span>earnest</span><span class="word-chip"><span class="word-num">5</span>enclose</span><span class="word-chip"><span class="word-num">6</span>gradual</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The jury decided to <span class="blank"></span> the man — to judge him guilty based on the facts shown in court.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The coach had strong <span class="blank"></span> — he set clear rules, trained the players hard, and made sure everyone stayed in order.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">In the story, the prisoner was locked in a dark <span class="blank"></span> — a cold room deep underground used as a prison cell.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">She made an <span class="blank"></span> effort to improve — she was very serious about it, putting in real work every day.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Please <span class="blank"></span> the form in the envelope — fold it inside so it is covered and closed up before you send it.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The change was <span class="blank"></span> — it did not happen all at once, but little by little, step by step over time.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 9 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>grumble</span><span class="word-chip"><span class="word-num">2</span>jagged</span><span class="word-chip"><span class="word-num">3</span>nourish</span><span class="word-chip"><span class="word-num">4</span>provision</span><span class="word-chip"><span class="word-num">5</span>treaty</span><span class="word-chip"><span class="word-num">6</span>uneasy</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">Some students began to <span class="blank"></span> about the homework — complaining quietly, just muttering to each other.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">Be careful near that broken window — the edges are <span class="blank"></span>, sharp and rough, and could cut your hand.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">Good food helps to <span class="blank"></span> your body — to feed it the right things so it can grow and stay healthy.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The school made full <span class="blank"></span> for the trip — all the supplies, food, and plans were ready before anyone left.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The two groups signed a <span class="blank"></span> — a written agreement that both sides promised to follow.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">She felt <span class="blank"></span> waiting for the results — worried and unsure, not able to relax until she knew the answer.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 9 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>convict</span><span class="word-chip"><span class="word-num">2</span>discipline</span><span class="word-chip"><span class="word-num">3</span>dungeon</span><span class="word-chip"><span class="word-num">4</span>earnest</span><span class="word-chip"><span class="word-num">5</span>enclose</span><span class="word-chip"><span class="word-num">6</span>gradual</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The class was putting on a play about a king who used a <span class="blank"></span> — a dark underground prison — to lock up anyone who broke his rules. The students worked with real <span class="blank"></span>, staying focused and practicing every day after school. The change in their acting was <span class="blank"></span> — it got better a little more each day. The student playing the judge had to <span class="blank"></span> the villain in the final scene — to find him guilty in front of the whole crowd. She put in an <span class="blank"></span> performance, playing the role with real feeling. The set team had to <span class="blank"></span> the stage in black cloth to make it look dark — wrapping it all around until nothing was showing.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 9 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>grumble</span><span class="word-chip"><span class="word-num">2</span>jagged</span><span class="word-chip"><span class="word-num">3</span>nourish</span><span class="word-chip"><span class="word-num">4</span>provision</span><span class="word-chip"><span class="word-num">5</span>treaty</span><span class="word-chip"><span class="word-num">6</span>uneasy</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;Before the school camping trip, some students started to <span class="blank"></span> about the long list of rules. The trail had some <span class="blank"></span> rocky parts — rough and sharp, so everyone watched their step. The teacher packed good food to <span class="blank"></span> the group — healthy snacks and warm meals to keep everyone strong. She also made careful <span class="blank"></span> for rain — extra bags and dry clothes packed just in case. Two students who had argued before the trip made a quiet <span class="blank"></span> — a small personal agreement to get along. As night came and the woods grew dark, one student felt <span class="blank"></span> — he kept looking around and could not settle down to sleep.
+    </div></div>
+    </div>
+  </div>
+</section>
+ to make them in large numbers using machines.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">After being let down many times, she felt a deep <span class="blank"></span> of the new plan — a lack of confidence that it would really work.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The change in her work was very <span class="blank"></span> — easy to see and hard to miss, clearly different from before.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">In the story, the people tried to <span class="blank"></span> the cruel king — to remove him from power and bring him down.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">There was a <span class="blank"></span> smell from the old box — strange and not like anything anyone had smelled before.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 13 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>abstract</span><span class="word-chip"><span class="word-num">2</span>ally</span><span class="word-chip"><span class="word-num">3</span>appoint</span><span class="word-chip"><span class="word-num">4</span>attentive</span><span class="word-chip"><span class="word-num">5</span>bonus</span><span class="word-chip"><span class="word-num">6</span>carefree</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The summer arts program felt <span class="blank"></span> at first — no tests, no grades, just creating for the joy of it. The theme of the week was <span class="blank"></span> art — shapes and colors to express feelings, not real images. Two students decided to <span class="blank"></span> on a large painting — joining forces and working as a team. The teacher had to <span class="blank"></span> someone to lead the gallery tour, picking the most thoughtful student. Everyone was <span class="blank"></span>, paying close attention to each painting. Finding a whole box of unused supplies felt like a real <span class="blank"></span> — more than anyone hoped for.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 13 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>courtesy</span><span class="word-chip"><span class="word-num">2</span>manufacture</span><span class="word-chip"><span class="word-num">3</span>mistrust</span><span class="word-chip"><span class="word-num">4</span>noticeable</span><span class="word-chip"><span class="word-num">5</span>overthrow</span><span class="word-chip"><span class="word-num">6</span>peculiar</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;There was something <span class="blank"></span> about the new student — a strange quietness no one could explain. At first, some classmates felt <span class="blank"></span> of him — not sure he could be trusted. But he always showed great <span class="blank"></span> — holding doors, saying thank you, speaking kindly. It became <span class="blank"></span> that he was different from what people had thought. He told the class his family helped to <span class="blank"></span> small wooden toys by hand. In the school play, he played a general who tried to <span class="blank"></span> an unfair ruler — a role that suited him perfectly.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 10 ══════════ -->
+<section class="unit-section" id="unit10">
+  <div class="unit-heading"><h2>Unit 10</h2><span class="unit-page-tag">p. 100–101</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 10 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>distress</span><span class="word-chip"><span class="word-num">2</span>drench</span><span class="word-chip"><span class="word-num">3</span>dwell</span><span class="word-chip"><span class="word-num">4</span>juvenile</span><span class="word-chip"><span class="word-num">5</span>outstanding</span><span class="word-chip"><span class="word-num">6</span>proceed</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The lost puppy was in clear <span class="blank"></span> — crying and shaking, in deep worry with nowhere to go.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">We got caught in the rain without an umbrella, and it started to <span class="blank"></span> us — soaking us completely through our clothes.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">Owls <span class="blank"></span> in tall trees — they live and stay there, often in the same spot for many years.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The prank was very <span class="blank"></span> — the kind of silly, childish behavior you would expect from someone much younger.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Her drawing was <span class="blank"></span> — it stood apart from the rest, clearly the best and most impressive one in the class.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Once everyone was seated, the teacher told us we could <span class="blank"></span> — to go on and start the test in an orderly way.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 10 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>register</span><span class="word-chip"><span class="word-num">2</span>sift</span><span class="word-chip"><span class="word-num">3</span>spree</span><span class="word-chip"><span class="word-num">4</span>tardy</span><span class="word-chip"><span class="word-num">5</span>unfit</span><span class="word-chip"><span class="word-num">6</span>variety</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">You need to <span class="blank"></span> for the class by Friday — to sign up and put your name on the official list.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">She had to <span class="blank"></span> through a pile of old papers — sorting through them one by one to find the right one.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">After the big test, the students went on a snack <span class="blank"></span> — a lively burst of fun where everyone grabbed something to eat.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">He was <span class="blank"></span> to class three times this week — late each time, not on time as he should have been.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The water was <span class="blank"></span> to drink — it was not safe or proper, and no one should use it.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The market had a great <span class="blank"></span> of fruits — many different kinds, all sorts of shapes and colors to choose from.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 10 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>distress</span><span class="word-chip"><span class="word-num">2</span>drench</span><span class="word-chip"><span class="word-num">3</span>dwell</span><span class="word-chip"><span class="word-num">4</span>juvenile</span><span class="word-chip"><span class="word-num">5</span>outstanding</span><span class="word-chip"><span class="word-num">6</span>proceed</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;On the day of the school science fair, it rained hard enough to <span class="blank"></span> the outdoor displays. One younger student showed signs of real <span class="blank"></span> — close to tears, worried his project was ruined. A helper told him not to <span class="blank"></span> on what had gone wrong, but to focus on what could still be fixed. Some boys started making <span class="blank"></span> jokes, but a teacher stopped them with a firm look. The team decided to <span class="blank"></span> with the indoor section while the rain continued. When the judges gave out awards, one project was named <span class="blank"></span> — the best one, clearly above all the others.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 10 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>register</span><span class="word-chip"><span class="word-num">2</span>sift</span><span class="word-chip"><span class="word-num">3</span>spree</span><span class="word-chip"><span class="word-num">4</span>tardy</span><span class="word-chip"><span class="word-num">5</span>unfit</span><span class="word-chip"><span class="word-num">6</span>variety</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The cooking club had to <span class="blank"></span> for the school food festival by Monday. The leader had to <span class="blank"></span> through dozens of recipe ideas to find the best. They went on a shopping <span class="blank"></span> at the local market with great excitement. One member kept being <span class="blank"></span> to practice — always a few minutes late. The team decided any bad ingredient was <span class="blank"></span> to use. In the end, they offered a <span class="blank"></span> of small bites — five different kinds, all made with care.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 11 ══════════ -->
+<section class="unit-section" id="unit11">
+  <div class="unit-heading"><h2>Unit 11</h2><span class="unit-page-tag">p. 110–111</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 11 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>blockade</span><span class="word-chip"><span class="word-num">2</span>chant</span><span class="word-chip"><span class="word-num">3</span>despair</span><span class="word-chip"><span class="word-num">4</span>elevate</span><span class="word-chip"><span class="word-num">5</span>extraordinary</span><span class="word-chip"><span class="word-num">6</span>heroic</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The fallen tree made a <span class="blank"></span> across the path — it closed off the way and kept people from going through.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The fans began to <span class="blank"></span> the team name — repeating it together in a loud, steady rhythm.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">After losing three times in a row, the players began to feel <span class="blank"></span> — a total loss of hope, as if nothing would go right.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Winning the award helped to <span class="blank"></span> her mood — to lift it up and make her feel better after a hard few weeks.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Her memory for names was <span class="blank"></span> — far beyond the usual and really hard to believe.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Running into the burning building to save the child was a <span class="blank"></span> act — brave and noble, going far beyond what most people would do.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 11 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>lance</span><span class="word-chip"><span class="word-num">2</span>missionary</span><span class="word-chip"><span class="word-num">3</span>pointless</span><span class="word-chip"><span class="word-num">4</span>reflect</span><span class="word-chip"><span class="word-num">5</span>site</span><span class="word-chip"><span class="word-num">6</span>toxic</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The knight carried a long <span class="blank"></span> into battle — a sharp, metal-tipped weapon used on horseback.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">She worked as a <span class="blank"></span> in a faraway country — a person sent to teach, help, and do charity work.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">It felt <span class="blank"></span> to keep arguing — there was no meaning or use in going on about it.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The still water began to <span class="blank"></span> the trees on the other side — throwing back their image like a mirror.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">This is the <span class="blank"></span> where the old school once stood — the exact location and place where it used to be.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Do not touch those plants — they are <span class="blank"></span>, poisonous and dangerous if you get too close.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 11 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>blockade</span><span class="word-chip"><span class="word-num">2</span>chant</span><span class="word-chip"><span class="word-num">3</span>despair</span><span class="word-chip"><span class="word-num">4</span>elevate</span><span class="word-chip"><span class="word-num">5</span>extraordinary</span><span class="word-chip"><span class="word-num">6</span>heroic</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The school play was about a village cut off by a <span class="blank"></span> — a wall of logs that stopped anyone from going in or out. The crowd began to <span class="blank"></span> the hero's name every time she appeared. When she lost her sword, kids felt close to <span class="blank"></span>. But a kind word helped to <span class="blank"></span> her spirit. What followed was truly <span class="blank"></span> — a turn of events so surprising the whole audience gasped. The final scene was nothing short of <span class="blank"></span>.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 11 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>lance</span><span class="word-chip"><span class="word-num">2</span>missionary</span><span class="word-chip"><span class="word-num">3</span>pointless</span><span class="word-chip"><span class="word-num">4</span>reflect</span><span class="word-chip"><span class="word-num">5</span>site</span><span class="word-chip"><span class="word-num">6</span>toxic</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The history class visited the <span class="blank"></span> of an old village — the exact place where it had stood long ago. A <span class="blank"></span> had once lived there, sent to help and teach the local people. Some thought it was <span class="blank"></span> to study such old history. But the teacher asked them to <span class="blank"></span> quietly — to think about why the past still matters. One student found a metal tip that looked like a <span class="blank"></span>. Later, the teacher warned them about a nearby plant that was <span class="blank"></span>.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 12 ══════════ -->
+<section class="unit-section" id="unit12">
+  <div class="unit-heading"><h2>Unit 12</h2><span class="unit-page-tag">p. 120–121</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 12 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>bristle</span><span class="word-chip"><span class="word-num">2</span>circular</span><span class="word-chip"><span class="word-num">3</span>coarse</span><span class="word-chip"><span class="word-num">4</span>discard</span><span class="word-chip"><span class="word-num">5</span>extreme</span><span class="word-chip"><span class="word-num">6</span>focus</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The cat began to <span class="blank"></span> when the dog came near — its fur stood on end and its back rose up in anger.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The path around the park was <span class="blank"></span> — it went round and round, starting and ending at the same spot.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The sandpaper felt very <span class="blank"></span> against her hand — rough and scratchy, not smooth at all.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Please <span class="blank"></span> any paper you no longer need — throw it away so the desk stays clear.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The cold was <span class="blank"></span> that day — far beyond normal, the most intense it had been all winter.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Try to <span class="blank"></span> on one task at a time — to give it your full attention without letting other things pull you away.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 12 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>grasp</span><span class="word-chip"><span class="word-num">2</span>inspire</span><span class="word-chip"><span class="word-num">3</span>magnify</span><span class="word-chip"><span class="word-num">4</span>marine</span><span class="word-chip"><span class="word-num">5</span>quake</span><span class="word-chip"><span class="word-num">6</span>troublesome</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">She was able to <span class="blank"></span> the idea after the second explanation — to take hold of it and truly understand what it meant.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">Her story helped to <span class="blank"></span> the younger students — it excited and encouraged them to try harder.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The glass lens can <span class="blank"></span> small things — to make them look bigger so you can see every tiny detail.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Whales and dolphins are <span class="blank"></span> animals — they live in the sea and are part of the ocean world.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The ground began to <span class="blank"></span> — shaking and moving back and forth in a way that made everyone stop.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">That loose step is <span class="blank"></span> — it keeps causing problems and needs to be fixed before someone gets hurt.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 12 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>bristle</span><span class="word-chip"><span class="word-num">2</span>circular</span><span class="word-chip"><span class="word-num">3</span>coarse</span><span class="word-chip"><span class="word-num">4</span>discard</span><span class="word-chip"><span class="word-num">5</span>extreme</span><span class="word-chip"><span class="word-num">6</span>focus</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The art teacher asked the class to <span class="blank"></span> on one project for the whole week. The assignment was to make a <span class="blank"></span> design — a pattern that went round and round. The texture of the paper was very <span class="blank"></span> — rough to the touch. Some students began to <span class="blank"></span> pieces that did not turn out right. One student began to <span class="blank"></span> when another looked at her work without asking. By the end of the week, the results were <span class="blank"></span>ly creative — some of the most bold work the teacher had ever seen.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 12 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>grasp</span><span class="word-chip"><span class="word-num">2</span>inspire</span><span class="word-chip"><span class="word-num">3</span>magnify</span><span class="word-chip"><span class="word-num">4</span>marine</span><span class="word-chip"><span class="word-num">5</span>quake</span><span class="word-chip"><span class="word-num">6</span>troublesome</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The class went on a trip to the <span class="blank"></span> science center. The guide used a glass lens to <span class="blank"></span> tiny sea creatures. The lesson helped students truly <span class="blank"></span> how complex ocean life is. The guide's story went on to <span class="blank"></span> many young scientists. One part of the tour was a little <span class="blank"></span> — a narrow tunnel hard to walk through. At the very end, a machine made the ground <span class="blank"></span> slightly, just like an earthquake.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 13 ══════════ -->
+<section class="unit-section" id="unit13">
+  <div class="unit-heading"><h2>Unit 13</h2><span class="unit-page-tag">p. 132–133</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 13 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>abstract</span><span class="word-chip"><span class="word-num">2</span>ally</span><span class="word-chip"><span class="word-num">3</span>appoint</span><span class="word-chip"><span class="word-num">4</span>attentive</span><span class="word-chip"><span class="word-num">5</span>bonus</span><span class="word-chip"><span class="word-num">6</span>carefree</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The painting used only shapes and colors — nothing real. It was completely <span class="blank"></span>, full of ideas rather than clear images.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The two schools decided to <span class="blank"></span> with each other for the science fair — to join together for a shared purpose.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The class voted to <span class="blank"></span> Sora as their team leader — to choose her and give her that role officially.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Good listeners are always <span class="blank"></span> — they pay close attention and think carefully about what the other person is saying.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Getting an extra free period felt like a real <span class="blank"></span> — something extra and beyond what anyone had expected.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The last day of school always felt <span class="blank"></span> — light and easy, with no worries or responsibilities to think about.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 13 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>courtesy</span><span class="word-chip"><span class="word-num">2</span>manufacture</span><span class="word-chip"><span class="word-num">3</span>mistrust</span><span class="word-chip"><span class="word-num">4</span>noticeable</span><span class="word-chip"><span class="word-num">5</span>overthrow</span><span class="word-chip"><span class="word-num">6</span>peculiar</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">She always held the door open and said thank you — small acts of <span class="blank"></span> that made everyone feel welcome.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">That factory helps to <span class="blank"></span> school bags — to make them in large numbers using machines.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">After being let down many times, she felt deep <span class="blank"></span> of the new plan — a lack of confidence it would really work.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The change in her work was very <span class="blank"></span> — easy to see and hard to miss, clearly different from before.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">In the story, the people tried to <span class="blank"></span> the cruel king — to remove him from power and bring him down.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">There was a <span class="blank"></span> smell from the old box — strange and not like anything anyone had smelled before.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 13 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>abstract</span><span class="word-chip"><span class="word-num">2</span>ally</span><span class="word-chip"><span class="word-num">3</span>appoint</span><span class="word-chip"><span class="word-num">4</span>attentive</span><span class="word-chip"><span class="word-num">5</span>bonus</span><span class="word-chip"><span class="word-num">6</span>carefree</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The summer arts program felt <span class="blank"></span> at first — no tests, no grades, just creating for the joy of it. The theme was <span class="blank"></span> art — shapes and colors to express feelings, not real images. Two students decided to <span class="blank"></span> on a large painting — joining forces as a team. The teacher had to <span class="blank"></span> someone to lead the gallery tour. Everyone was <span class="blank"></span>, paying close attention to each painting. Finding a whole box of unused supplies felt like a real <span class="blank"></span>.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 13 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>courtesy</span><span class="word-chip"><span class="word-num">2</span>manufacture</span><span class="word-chip"><span class="word-num">3</span>mistrust</span><span class="word-chip"><span class="word-num">4</span>noticeable</span><span class="word-chip"><span class="word-num">5</span>overthrow</span><span class="word-chip"><span class="word-num">6</span>peculiar</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;There was something <span class="blank"></span> about the new student. At first, some classmates felt <span class="blank"></span> of him. But he always showed great <span class="blank"></span> — holding doors, saying thank you. It became <span class="blank"></span> that he was different from what people had thought. He told the class his family helped to <span class="blank"></span> small wooden toys by hand. In the school play, he played a general who tried to <span class="blank"></span> an unfair ruler — a role that suited him perfectly.
+    </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UNIT 14 ══════════ -->
+<section class="unit-section" id="unit14">
+  <div class="unit-heading"><h2>Unit 14</h2><span class="unit-page-tag">p. 142–143</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 14 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>absolute</span><span class="word-chip"><span class="word-num">2</span>arena</span><span class="word-chip"><span class="word-num">3</span>compliment</span><span class="word-chip"><span class="word-num">4</span>deliberate</span><span class="word-chip"><span class="word-num">5</span>dense</span><span class="word-chip"><span class="word-num">6</span>dominant</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">She told the <span class="blank"></span> truth — no flaws, no doubts, completely honest and without any limits.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The sports <span class="blank"></span> was packed with fans — an enclosed space where the game was played and people came to watch.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">She received a kind <span class="blank"></span> from her teacher — a nice remark that showed approval and made her feel good.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">It was a <span class="blank"></span> choice — he thought about it very carefully and did it on purpose, not by accident.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The forest was so <span class="blank"></span> that sunlight could barely get through — the trees were packed close together with almost no space between them.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">She was the <span class="blank"></span> player on the team — above all the others, leading and controlling every game.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 14 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>hazardous</span><span class="word-chip"><span class="word-num">2</span>huddle</span><span class="word-chip"><span class="word-num">3</span>necessity</span><span class="word-chip"><span class="word-num">4</span>offend</span><span class="word-chip"><span class="word-num">5</span>regain</span><span class="word-chip"><span class="word-num">6</span>thorough</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The spilled chemicals made the area <span class="blank"></span> — involving real risk and danger, not safe for anyone to enter.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The players started to <span class="blank"></span> near the coach — crowding close together in a tight group to talk over the next plan.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">Sleep is not a choice — it is a <span class="blank"></span>, something your body cannot go without no matter what.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">He did not mean to <span class="blank"></span> her, but his words hurt her feelings and made her upset.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">After weeks of being sick, she slowly began to <span class="blank"></span> her strength — to get it back, little by little.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The doctor did a <span class="blank"></span> checkup — going through every detail carefully, leaving nothing unchecked.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 14 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>absolute</span><span class="word-chip"><span class="word-num">2</span>arena</span><span class="word-chip"><span class="word-num">3</span>compliment</span><span class="word-chip"><span class="word-num">4</span>deliberate</span><span class="word-chip"><span class="word-num">5</span>dense</span><span class="word-chip"><span class="word-num">6</span>dominant</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The school debate took place in the main <span class="blank"></span> — the large hall where everyone could watch. One team was clearly <span class="blank"></span>, leading the whole event from start to finish. The room was so <span class="blank"></span> with people that it was hard to move. Each speaker was <span class="blank"></span> and careful with every word, choosing nothing by accident. After the final round, the winning team received a warm <span class="blank"></span> from the judges — kind words about their sharp thinking and strong arguments. And the teacher said one thing with <span class="blank"></span> certainty: "That was the best debate this school has ever seen."
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 14 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>hazardous</span><span class="word-chip"><span class="word-num">2</span>huddle</span><span class="word-chip"><span class="word-num">3</span>necessity</span><span class="word-chip"><span class="word-num">4</span>offend</span><span class="word-chip"><span class="word-num">5</span>regain</span><span class="word-chip"><span class="word-num">6</span>thorough</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;On the last day of the science camp, the students had to do a <span class="blank"></span> cleanup — checking every corner carefully and leaving nothing behind. Some materials in the lab were marked as <span class="blank"></span> — not safe to touch, and stored far away from everyone. The group decided to <span class="blank"></span> near the door to talk over the plan before starting. Working together was a <span class="blank"></span> — without it, the cleanup would have taken all day. One student accidentally said something that seemed to <span class="blank"></span> a classmate — the words came out wrong and hurt her feelings. She walked away, but slowly began to <span class="blank"></span> her good mood when her friends came to say sorry.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 15 ══════════ -->
+<section class="unit-section" id="unit15">
+  <div class="unit-heading"><h2>Unit 15</h2><span class="unit-page-tag">p. 152–153</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 15 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>adopt</span><span class="word-chip"><span class="word-num">2</span>agile</span><span class="word-chip"><span class="word-num">3</span>analyze</span><span class="word-chip"><span class="word-num">4</span>assist</span><span class="word-chip"><span class="word-num">5</span>babble</span><span class="word-chip"><span class="word-num">6</span>captivity</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The family decided to <span class="blank"></span> a puppy from the shelter — to take it in as their own and give it a home.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The young gymnast was very <span class="blank"></span> — able to move quickly, easily, and gracefully without any trouble.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The scientist needed to <span class="blank"></span> the results carefully — to study each part, understand how it all fit together, and find out what it meant.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The older student stayed after class to <span class="blank"></span> the younger ones — to give help and support to those who were struggling.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The baby began to <span class="blank"></span> happily — making soft, meaningless sounds that everyone around her found very sweet.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The animals at the zoo live in <span class="blank"></span> — they are kept and confined in an enclosed space, not free in the wild.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 15 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>drab</span><span class="word-chip"><span class="word-num">2</span>fatal</span><span class="word-chip"><span class="word-num">3</span>generosity</span><span class="word-chip"><span class="word-num">4</span>genuine</span><span class="word-chip"><span class="word-num">5</span>illegal</span><span class="word-chip"><span class="word-num">6</span>merit</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The classroom walls looked <span class="blank"></span> — dull and without color, not cheerful or bright in any way.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The bite from that type of snake can be <span class="blank"></span> — it can cause death if it is not treated right away.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The whole class was touched by her <span class="blank"></span> — the way she gave so freely and gladly without expecting anything back.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The coin turned out to be <span class="blank"></span> — real and actually worth a lot of money, not a copy or a fake.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">It is <span class="blank"></span> to take something from a shop without paying — it is against the law and can get you in serious trouble.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">Her project had real <span class="blank"></span> — it had value and quality, and it truly deserved the award it received.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 15 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>adopt</span><span class="word-chip"><span class="word-num">2</span>agile</span><span class="word-chip"><span class="word-num">3</span>analyze</span><span class="word-chip"><span class="word-num">4</span>assist</span><span class="word-chip"><span class="word-num">5</span>babble</span><span class="word-chip"><span class="word-num">6</span>captivity</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The class science project was about animals kept in <span class="blank"></span> — confined in zoos rather than living free in the wild. The students had to <span class="blank"></span> the behavior of one animal, looking closely at how it moved and acted each day. Their subject was a young monkey — fast and <span class="blank"></span>, moving from branch to branch without ever slowing down. At first, the students could not stop the excited <span class="blank"></span> near the enclosure — everyone talking at once, making a joyful noise. The zookeeper came over to <span class="blank"></span> with some facts and background about the animals. One student even asked if the zoo ever let families <span class="blank"></span> injured animals back into the wild — and the answer was yes.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 15 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>drab</span><span class="word-chip"><span class="word-num">2</span>fatal</span><span class="word-chip"><span class="word-num">3</span>generosity</span><span class="word-chip"><span class="word-num">4</span>genuine</span><span class="word-chip"><span class="word-num">5</span>illegal</span><span class="word-chip"><span class="word-num">6</span>merit</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The old community center looked <span class="blank"></span> on the outside — faded walls, no color, nothing to catch the eye. But inside, it was full of life, thanks to the <span class="blank"></span> of a few local families who gave their time and money freely. One woman donated an old painting that turned out to be <span class="blank"></span> — real and worth far more than anyone had guessed. The center had a strict rule: any plan to make money in ways that were <span class="blank"></span> would mean the group was shut down for good. A small error in the wiring was nearly <span class="blank"></span> — it could have caused a fire, but luckily someone caught it in time. In the end, every idea the group put forward had real <span class="blank"></span> — each one truly worth trying.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 16 ══════════ -->
+<section class="unit-section" id="unit16">
+  <div class="unit-heading"><h2>Unit 16</h2><span class="unit-page-tag">p. 162–163</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 16 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>adorn</span><span class="word-chip"><span class="word-num">2</span>appropriate</span><span class="word-chip"><span class="word-num">3</span>assemble</span><span class="word-chip"><span class="word-num">4</span>colossal</span><span class="word-chip"><span class="word-num">5</span>effective</span><span class="word-chip"><span class="word-num">6</span>frail</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The students used paper flowers to <span class="blank"></span> the hall — to add color and beauty to it before the guests arrived.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">Wearing a costume to a job interview is not <span class="blank"></span> — it is not the right or fitting choice for that kind of meeting.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The whole school was asked to <span class="blank"></span> in the gym — to come together and meet in one place at the same time.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The old castle was <span class="blank"></span> — amazingly large and powerful in size, standing far above everything around it.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">The new study plan was very <span class="blank"></span> — it produced real results and helped the students improve quickly.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The old cat looked <span class="blank"></span> — weak and thin, with very little strength left in her small body.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 16 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>hostage</span><span class="word-chip"><span class="word-num">2</span>landslide</span><span class="word-chip"><span class="word-num">3</span>rampage</span><span class="word-chip"><span class="word-num">4</span>scamper</span><span class="word-chip"><span class="word-num">5</span>symptom</span><span class="word-chip"><span class="word-num">6</span>warrant</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">In the story, the king held a prince as a <span class="blank"></span> — a person kept prisoner and used to make demands from the other side.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">Heavy rain caused a <span class="blank"></span> on the hillside — a fast movement of rocks and soil sliding down all at once.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The escaped dog went on a <span class="blank"></span> through the garden — rushing around wildly, knocking over everything in its path.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The little mice would <span class="blank"></span> across the floor the moment the lights went off — running quickly and playfully in every direction.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">A sore throat can be a <span class="blank"></span> of a cold — a sign that something is wrong with your body.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The police needed a <span class="blank"></span> to search the building — a written legal order that gave them permission to go in.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 16 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>adorn</span><span class="word-chip"><span class="word-num">2</span>appropriate</span><span class="word-chip"><span class="word-num">3</span>assemble</span><span class="word-chip"><span class="word-num">4</span>colossal</span><span class="word-chip"><span class="word-num">5</span>effective</span><span class="word-chip"><span class="word-num">6</span>frail</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The students were asked to <span class="blank"></span> in the school yard to hear an important message. Behind them, the stage had been decorated — colorful banners used to <span class="blank"></span> the whole area and make it feel like a celebration. The principal's voice was strong and clear even though she looked a little <span class="blank"></span> after a week of being unwell. The school had a new plan, and it was <span class="blank"></span> — it was the right and fitting response to a problem that had been going on too long. The changes were <span class="blank"></span>, producing real results almost right away. The school had grown in a <span class="blank"></span> way that no one had quite expected.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 16 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>hostage</span><span class="word-chip"><span class="word-num">2</span>landslide</span><span class="word-chip"><span class="word-num">3</span>rampage</span><span class="word-chip"><span class="word-num">4</span>scamper</span><span class="word-chip"><span class="word-num">5</span>symptom</span><span class="word-chip"><span class="word-num">6</span>warrant</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;During the school play about a great storm, the stage crew created the sound of a <span class="blank"></span> — rocks and heavy objects crashing and sliding down a slope. In one scene, a character was taken as a <span class="blank"></span> by a rival group, kept locked away until an agreement was made. A young actor on a <span class="blank"></span> — running wildly across the stage and knocking things over — got the biggest laugh of the night. In a quieter moment, small children in the audience began to <span class="blank"></span> down the aisles, too excited to stay in their seats. The director said that caring too much about small mistakes was a <span class="blank"></span> of bigger problems in the group. As a result, the team decided to create a new agreement — one that would <span class="blank"></span> better behavior during rehearsals.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 17 ══════════ -->
+<section class="unit-section" id="unit17">
+  <div class="unit-heading"><h2>Unit 17</h2><span class="unit-page-tag">p. 172–173</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 17 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>approximate</span><span class="word-chip"><span class="word-num">2</span>construct</span><span class="word-chip"><span class="word-num">3</span>crude</span><span class="word-chip"><span class="word-num">4</span>decline</span><span class="word-chip"><span class="word-num">5</span>distinct</span><span class="word-chip"><span class="word-num">6</span>evident</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">The <span class="blank"></span> number of students in the hall was about two hundred — almost correct, though not exactly right.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The class worked together to <span class="blank"></span> a model bridge — to build and put it together using pieces and parts.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The drawing was rough and <span class="blank"></span> — done quickly without much skill or care, but it got the point across.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">She chose to <span class="blank"></span> the invitation — to say no and turn it down politely.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Each twin had a <span class="blank"></span> birthmark on their arm — not alike at all, clearly different from each other in shape and size.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">It was <span class="blank"></span> that she was tired — her eyes were heavy and her answers were slow, plain for everyone to see.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 17 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>impulse</span><span class="word-chip"><span class="word-num">2</span>interpret</span><span class="word-chip"><span class="word-num">3</span>orient</span><span class="word-chip"><span class="word-num">4</span>sector</span><span class="word-chip"><span class="word-num">5</span>submit</span><span class="word-chip"><span class="word-num">6</span>zest</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">She felt a sudden <span class="blank"></span> to raise her hand — a strong urge or wish to do something, coming out of nowhere.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">It can be hard to <span class="blank"></span> a poem — to explain its meaning and understand exactly what the writer was trying to say.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The new student needed a moment to <span class="blank"></span> herself — to adjust and find her position in the new classroom and with new people.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The school was divided by grade — each year group was given its own <span class="blank"></span> of the building, like a part or section of a circle.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">All students must <span class="blank"></span> their reports by Friday — to hand them in and give them to the teacher on time.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">She approached every project with great <span class="blank"></span> — a strong and lively interest that made everyone around her more excited too.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 17 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>approximate</span><span class="word-chip"><span class="word-num">2</span>construct</span><span class="word-chip"><span class="word-num">3</span>crude</span><span class="word-chip"><span class="word-num">4</span>decline</span><span class="word-chip"><span class="word-num">5</span>distinct</span><span class="word-chip"><span class="word-num">6</span>evident</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The class decided to <span class="blank"></span> a model of their town using cardboard and tape. Their first attempt was quite <span class="blank"></span> — rough and basic, with buildings that barely held their shape. But it was already <span class="blank"></span> that the team had a clear vision — you could see it in the way they talked and planned. Each part of the town had a <span class="blank"></span> look of its own — no two areas looked the same. The <span class="blank"></span> number of buildings they needed was around thirty — not exact, but close enough to start with. One student chose to <span class="blank"></span> the job of painting, saying she was better at building. So someone else took over the brushes.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 17 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>impulse</span><span class="word-chip"><span class="word-num">2</span>interpret</span><span class="word-chip"><span class="word-num">3</span>orient</span><span class="word-chip"><span class="word-num">4</span>sector</span><span class="word-chip"><span class="word-num">5</span>submit</span><span class="word-chip"><span class="word-num">6</span>zest</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The new student arrived with great <span class="blank"></span> — excited, full of energy, and ready to take part in everything. It took her a few days to <span class="blank"></span> herself — to find her way around and get used to how things worked. Each class was divided into a different <span class="blank"></span>, so groups stayed together throughout the day. In the first English lesson, the students had to <span class="blank"></span> a short poem — to read it carefully and explain what they thought it meant. One student had the <span class="blank"></span> to stand up and share her answer out loud, even though she was a little nervous. By the end of the week, everyone had to <span class="blank"></span> a short piece of writing — to hand it in and let the teacher read it.
+    </div></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ UNIT 18 ══════════ -->
+<section class="unit-section" id="unit18">
+  <div class="unit-heading"><h2>Unit 18</h2><span class="unit-page-tag">p. 182–183</span></div>
+  <div class="style-label"><span class="style-tag s1">Style A</span><span class="style-desc">Fill in the blank — definition is woven into the sentence</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-1</span><span class="card-set-title">Unit 18 · Style A · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>abide</span><span class="word-chip"><span class="word-num">2</span>contrast</span><span class="word-chip"><span class="word-num">3</span>depress</span><span class="word-chip"><span class="word-num">4</span>dismal</span><span class="word-chip"><span class="word-num">5</span>dispose</span><span class="word-chip"><span class="word-num">6</span>exaggerate</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">All students must <span class="blank"></span> by the school rules — to live by them and put up with them, even when they feel hard to follow.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">Today's sunny weather is in sharp <span class="blank"></span> to yesterday's storm — a clear difference between two very opposite things.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">Rainy days tend to <span class="blank"></span> her — to make her sad and take away her energy, leaving her feeling low.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">The weather all week had been <span class="blank"></span> — dark, gloomy, and with no sign of hope or brightness anywhere.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">Please <span class="blank"></span> of your rubbish in the bin — to put it in the right place rather than leaving it on the ground.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">He likes to <span class="blank"></span> stories about his weekend — making them sound far bigger and more exciting than they really were.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set A-2</span><span class="card-set-title">Unit 18 · Style A · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>indifferent</span><span class="word-chip"><span class="word-num">2</span>jubilant</span><span class="word-chip"><span class="word-num">3</span>manual</span><span class="word-chip"><span class="word-num">4</span>originate</span><span class="word-chip"><span class="word-num">5</span>recognition</span><span class="word-chip"><span class="word-num">6</span>tribute</span>
+    </div>
+    <div class="questions">
+      <div class="q-item"><span class="q-num">1.</span><div class="q-sentence">He seemed <span class="blank"></span> to the result — he did not show any interest or reaction, as if he did not care either way.</div></div>
+      <div class="q-item"><span class="q-num">2.</span><div class="q-sentence">The team was <span class="blank"></span> after winning the final game — full of great joy and excitement, celebrating with everyone around them.</div></div>
+      <div class="q-item"><span class="q-num">3.</span><div class="q-sentence">The new machine came with a <span class="blank"></span> — a book of instructions that explained how to use it step by step.</div></div>
+      <div class="q-item"><span class="q-num">4.</span><div class="q-sentence">Many popular dishes <span class="blank"></span> from other countries — they were first created somewhere else and then spread around the world.</div></div>
+      <div class="q-item"><span class="q-num">5.</span><div class="q-sentence">She received public <span class="blank"></span> for her work — an acknowledgement of her achievement that was shared openly with others.</div></div>
+      <div class="q-item"><span class="q-num">6.</span><div class="q-sentence">The school held a special event as a <span class="blank"></span> to the retiring teacher — a way of showing thanks and giving something in her honor.</div></div>
+    </div>
+    </div>
+  </div>
+  <div class="style-label"><span class="style-tag s2">Style B</span><span class="style-desc">Read the story — fill in the blanks with the correct word</span></div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-1</span><span class="card-set-title">Unit 18 · Style B · Words 1–6</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>abide</span><span class="word-chip"><span class="word-num">2</span>contrast</span><span class="word-chip"><span class="word-num">3</span>depress</span><span class="word-chip"><span class="word-num">4</span>dismal</span><span class="word-chip"><span class="word-num">5</span>dispose</span><span class="word-chip"><span class="word-num">6</span>exaggerate</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The morning of the outdoor market started out gray and <span class="blank"></span> — dark skies, cold air, no sun. It was a sharp <span class="blank"></span> to last week's warm and bright weather. The gloomy start began to <span class="blank"></span> a few of the sellers, who had spent hours setting up their tables. But the market had a rule: everyone had to <span class="blank"></span> by a clean space policy, which meant each stall had to <span class="blank"></span> of all rubbish properly before closing time. One seller, known for telling tall tales, began to <span class="blank"></span> the crowd size — insisting there were over a thousand people, when really there were maybe two hundred.
+    </div></div>
+    </div>
+  </div>
+  <div class="exercise-card">
+    <div class="card-header"><span class="card-set-num">Set B-2</span><span class="card-set-title">Unit 18 · Style B · Words 7–12</span></div>
+    <div class="word-bank"><span class="word-bank-label">Word Bank</span>
+      <span class="word-chip"><span class="word-num">1</span>indifferent</span><span class="word-chip"><span class="word-num">2</span>jubilant</span><span class="word-chip"><span class="word-num">3</span>manual</span><span class="word-chip"><span class="word-num">4</span>originate</span><span class="word-chip"><span class="word-num">5</span>recognition</span><span class="word-chip"><span class="word-num">6</span>tribute</span>
+    </div>
+    <div class="story-body"><div class="story-text">
+      &nbsp;&nbsp;&nbsp;The school held a special event to pay <span class="blank"></span> to a beloved teacher who was retiring after thirty years. She had always seemed <span class="blank"></span> to praise — never chasing compliments or making a fuss when people said kind things. But this time, her students wanted her to have proper <span class="blank"></span> — a real public acknowledgement of all she had given. Many of the activities at the event were <span class="blank"></span> — made by hand and put together by the students themselves. The ideas for the games and songs seemed to <span class="blank"></span> from a single enthusiastic student in the back of the class. By the end, the whole room was <span class="blank"></span> — cheering, laughing, and full of happiness that was hard to put into words.
+    </div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+function toggleBlock(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  const sub = btn.querySelector('.t-sub');
+  sub.textContent = isOpen ? '— tap to expand' : '— tap to close';
+}
+function scrollToUnit(id, btn) {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+const sections = document.querySelectorAll('.unit-section');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === cur));
+});
+</script>
+</body>
+</html>
